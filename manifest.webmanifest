@@ -1,0 +1,19 @@
+﻿{
+  "name": "غرفة اليوم",
+  "short_name": "غرفة اليوم",
+  "description": "منظم يومي شخصي: قرآن، حديث، قراءة، معرفة، ولغات مع مؤقت جلسات.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#1a2e22",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

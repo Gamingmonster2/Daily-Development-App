@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="غرفة اليوم">
+  <defs>
+    <style>
+      .bg { fill: #1a2e22; }
+      .ring { fill: none; stroke: #c9a86a; stroke-width: 2.2; }
+      .hand { fill: none; stroke: #f2ede3; stroke-width: 2.2; stroke-linecap: round; }
+      .dot { fill: #c9a86a; }
+      .leaf { fill: none; stroke: #7ea06f; stroke-width: 1.6; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="64" height="64" rx="14"/>
+  <circle class="ring" cx="32" cy="34" r="17"/>
+  <circle class="ring" cx="32" cy="34" r="13.5" stroke-opacity="0.35" stroke-width="1"/>
+  <path class="hand" d="M32 34 V24"/>
+  <path class="hand" d="M32 34 L39 38.5"/>
+  <circle class="dot" cx="32" cy="34" r="1.8"/>
+  <path class="leaf" d="M22 14c5 0 9 1.5 10 5c-5 .5-9-1-10-5z"/>
+  <path class="leaf" d="M42 14c-5 0-9 1.5-10 5c5 .5 9-1 10-5z"/>
+  <circle class="dot" cx="32" cy="10.5" r="1.2" fill="#f2ede3"/>
+</svg>

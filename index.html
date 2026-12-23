@@ -1,0 +1,608 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a2e22" />
+  <title>غرفة اليوم — منظم الوقت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <div class="app" id="app">
+    <!-- SIDEBAR / NAV -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 8v8l5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">غرفة اليوم</span>
+          <span class="brand-tag">وقتك له معنى</span>
+        </div>
+      </div>
+
+      <div class="clock-block">
+        <p class="clock-label">الوقت الآن</p>
+        <div class="real-clock" id="realClock">00:00:00</div>
+        <p class="clock-date" id="clockDate">—</p>
+      </div>
+
+      <nav class="nav" aria-label="الأقسام">
+        <button class="nav-item active" data-view="focus">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <span>غرفة التركيز</span>
+        </button>
+        <button class="nav-item" data-view="quran">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4c-2 0-5 1-7 2v13c2-1 5-2 7-2s5 1 7 2V6c-2-1-5-2-7-2z"/><path d="M12 4v13"/></svg>
+          </span>
+          <span>القرآن الكريم</span>
+        </button>
+        <button class="nav-item" data-view="hadith">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5h10a2 2 0 012 2v12l-3-2-3 2-3-2-3 2V7a2 2 0 012-2z"/></svg>
+          </span>
+          <span>حديث اليوم</span>
+        </button>
+        <button class="nav-item" data-view="books">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6.5A2.5 2.5 0 016.5 4H20v14H6.5A2.5 2.5 0 014 15.5v-9z"/><path d="M4 15.5A2.5 2.5 0 016.5 13H20"/></svg>
+          </span>
+          <span>المكتبة</span>
+        </button>
+        <button class="nav-item" data-view="wikipedia">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M2 12h20M12 4a12 12 0 000 16M12 4a12 12 0 010 16"/></svg>
+          </span>
+          <span>ويكيبيديا</span>
+        </button>
+        <button class="nav-item" data-view="languages">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h7M7 5v2c0 3-1.5 5-3 6.5M5 8h6M10 11c-1-.5-2-1.5-2.5-2.5M14 19l3-8 3 8M15 16h4"/></svg>
+          </span>
+          <span>اللغات</span>
+        </button>
+        <button class="nav-item" data-view="programming">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 8l-2 8"/></svg>
+          </span>
+          <span>البرمجة</span>
+        </button>
+        <button class="nav-item" data-view="break">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h9a3 3 0 010 6H6V8zM15 9h1a2 2 0 010 4h-1M8 17h6"/></svg>
+          </span>
+          <span>استراحة</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="today-mini">
+          <div class="today-mini-row">
+            <span>إنجاز اليوم</span>
+            <span id="todayPercentMini">0%</span>
+          </div>
+          <div class="mini-bar"><div class="mini-bar-fill" id="todayBarMini" style="width:0%"></div></div>
+        </div>
+        <p class="sidebar-note">كل جلسة صغيرة تصنع يومًا مختلفًا.</p>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div>
+            <p class="topbar-greeting" id="greetingText">يومًا مباركًا</p>
+            <h1 class="topbar-title" id="viewTitle">غرفة التركيز</h1>
+          </div>
+        </div>
+        <div class="topbar-left">
+          <div class="topbar-stat">
+            <span class="topbar-stat-label">جلسات اليوم</span>
+            <span class="topbar-stat-value" id="todaySessionsCount">0</span>
+          </div>
+          <div class="topbar-stat">
+            <span class="topbar-stat-label">سلسلة الأيام</span>
+            <span class="topbar-stat-value" id="streakCount">0</span>
+          </div>
+        </div>
+      </header>
+      <!-- VIEW: FOCUS -->
+      <section class="view active" id="view-focus">
+        <div class="focus-layout">
+          <div class="focus-main">
+            <div class="panel timer-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-eyebrow">الجلسة الحالية</p>
+                  <h2 class="panel-title" id="currentTaskName">القرآن الكريم</h2>
+                </div>
+                <div class="phase-pill" id="phasePill">
+                  <span class="phase-dot"></span>
+                  <span id="phaseLabel">جاهز للبدء</span>
+                </div>
+              </div>
+
+              <div class="timer-stage">
+                <div class="timer-ring-wrap">
+                  <svg class="timer-ring" viewBox="0 0 260 260">
+                    <defs>
+                      <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#7fb07a"/>
+                        <stop offset="100%" stop-color="#c9a86a"/>
+                      </linearGradient>
+                    </defs>
+                    <circle class="ring-track" cx="130" cy="130" r="118" />
+                    <circle class="ring-progress" id="ringProgress" cx="130" cy="130" r="118" />
+                  </svg>
+                  <div class="timer-inner">
+                    <p class="timer-mode" id="timerMode">عمل</p>
+                    <div class="timer-display" id="timerDisplay">10:00</div>
+                    <p class="timer-sub" id="timerSub">اضغط «ابدأ» لبدء الجلسة</p>
+                  </div>
+                </div>
+
+                <div class="timer-meta">
+                  <div class="meta-card">
+                    <span class="meta-label">المهمة</span>
+                    <span class="meta-value" id="metaTask">1 / 6</span>
+                  </div>
+                  <div class="meta-card">
+                    <span class="meta-label">دورة العمل</span>
+                    <span class="meta-value">10 دقائق</span>
+                  </div>
+                  <div class="meta-card">
+                    <span class="meta-label">الراحة</span>
+                    <span class="meta-value">دقيقتان</span>
+                  </div>
+                  <div class="meta-card">
+                    <span class="meta-label">التالي</span>
+                    <span class="meta-value meta-next" id="metaNext">حديث اليوم</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="timer-controls">
+                <button class="btn btn-primary" id="btnStartPause">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" id="btnStartIcon"><path d="M8 5l11 7-11 7z"/></svg>
+                  <span id="btnStartLabel">ابدأ الجلسة</span>
+                </button>
+                <button class="btn btn-ghost" id="btnReset">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v5h.582m14.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-13.357 2m13.357-2H15"/></svg>
+                  <span>إعادة</span>
+                </button>
+                <button class="btn btn-ghost" id="btnSkip">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l8 7-8 7M16 5v14"/></svg>
+                  <span>تخطي</span>
+                </button>
+                <button class="btn btn-ghost" id="btnDone">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4 10-10"/></svg>
+                  <span>أنهيت المهمة</span>
+                </button>
+              </div>
+
+              <div class="sound-row">
+                <label class="sound-toggle">
+                  <input type="checkbox" id="soundEnabled" checked>
+                  <span class="sound-toggle-ui"></span>
+                  <span>صوت التنبيه عند انتهاء الجلسة</span>
+                </label>
+                <button class="btn-link" id="btnTestSound">جرّب الصوت</button>
+              </div>
+            </div>
+
+            <div class="panel task-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-eyebrow">ماذا تفعل الآن</p>
+                  <h2 class="panel-title" id="taskCardTitle">اقرأ صفحة من القرآن</h2>
+                </div>
+                <span class="task-tag" id="taskTag">عبادة</span>
+              </div>
+              <p class="task-desc" id="taskDesc">اقرأ صفحة أو صفحتين بتركيز وهدوء. الهدف ليس الكثرة، بل الثبات.</p>
+              <div class="task-target">
+                <span class="task-target-label">هدف الجلسة:</span>
+                <span class="task-target-value" id="taskTarget">صفحة واحدة على الأقل</span>
+              </div>
+
+              <div class="task-actions-row">
+                <button class="btn btn-soft" id="btnOpenTaskSource">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  <span>افتح مصدر المهمة</span>
+                </button>
+                <span class="task-source-note" id="taskSourceNote">يُفتح داخل التطبيق عندما يكون ذلك ممكنًا.</span>
+              </div>
+
+              <div class="note-block">
+                <label class="note-label" for="sessionNote">ملاحظة سريعة (ماذا استفدت؟)</label>
+                <textarea id="sessionNote" class="note-input" rows="2" placeholder="سطر واحد يكفي..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="focus-side">
+            <div class="panel plan-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-eyebrow">روتين اليوم</p>
+                  <h2 class="panel-title">خطة الجلسات</h2>
+                </div>
+                <button class="btn-link" id="btnResetPlan">إعادة اليوم</button>
+              </div>
+              <ul class="plan-list" id="planList">
+                <!-- rendered by JS -->
+              </ul>
+            </div>
+
+            <div class="panel stopwatch-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-eyebrow">ساعة إيقاف</p>
+                  <h2 class="panel-title">مؤقت حر</h2>
+                </div>
+                <span class="muted" id="stopwatchStatus">متوقف</span>
+              </div>
+              <div class="stopwatch-display" id="stopwatchDisplay">00:00:00</div>
+              <div class="timer-controls" style="margin-bottom:0">
+                <button class="btn btn-soft btn-sm" id="btnStopwatchStart">ابدأ</button>
+                <button class="btn btn-ghost btn-sm" id="btnStopwatchLap">لفة</button>
+                <button class="btn btn-ghost btn-sm" id="btnStopwatchReset">تصفير</button>
+              </div>
+              <ul class="laps-list" id="lapsList"></ul>
+            </div>
+
+            <div class="panel quote-panel">
+              <p class="panel-eyebrow">تذكير</p>
+              <p class="quote-text" id="quoteText">«إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى»</p>
+              <p class="quote-source" id="quoteSource">— صحيح البخاري</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- VIEW: QURAN -->
+      <section class="view" id="view-quran">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-eyebrow">مصحف قالون</p>
+              <h2 class="panel-title">القرآن الكريم — قراءة يومية</h2>
+            </div>
+            <div class="quran-page-controls">
+              <label class="inline-label">الصفحة
+                <input type="number" id="quranPageInput" class="num-input" min="1" max="610" value="578">
+              </label>
+              <button class="btn btn-soft btn-sm" id="btnQuranGo">اذهب</button>
+              <button class="btn btn-ghost btn-sm" id="btnQuranPrev">السابق</button>
+              <button class="btn btn-ghost btn-sm" id="btnQuranNext">التالي</button>
+              <button class="btn btn-primary btn-sm" id="btnQuranSavePage">احفظ كآخر صفحة</button>
+            </div>
+          </div>
+          <p class="panel-hint">المصدر: <span class="muted">qaloon.qurancomplex.ly</span> — يتم حفظ آخر صفحة وصلت إليها محليًا. إذا لم يظهر المصحف داخل الإطار، استخدم زر «فتح في تبويب».</p>
+          <div class="embed-toolbar">
+            <span class="embed-url" id="quranUrlLabel">—</span>
+            <a class="btn-link" id="quranExternalLink" href="#" target="_blank" rel="noopener">فتح في تبويب</a>
+          </div>
+          <div class="embed-wrap embed-wrap-tall">
+            <iframe id="quranFrame" class="embed-frame" title="مصحف قالون" loading="lazy" src="about:blank"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: HADITH -->
+      <section class="view" id="view-hadith">
+        <div class="hadith-layout">
+          <div class="panel hadith-card-panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-eyebrow">صحيح البخاري</p>
+                <h2 class="panel-title">حديث اليوم</h2>
+              </div>
+              <div class="hadith-actions">
+                <button class="btn btn-soft btn-sm" id="btnNextHadith">حديث آخر</button>
+                <button class="btn btn-ghost btn-sm" id="btnCopyHadith">نسخ</button>
+              </div>
+            </div>
+            <div class="hadith-card">
+              <div class="hadith-number" id="hadithNumber">حديث رقم —</div>
+              <p class="hadith-text" id="hadithText">جارٍ تحميل الحديث...</p>
+              <p class="hadith-source" id="hadithSource">— صحيح البخاري</p>
+            </div>
+            <div class="hadith-footer">
+              <label class="sound-toggle">
+                <input type="checkbox" id="hadithDailyLock" checked>
+                <span class="sound-toggle-ui"></span>
+                <span>ثبّت حديثًا واحدًا لليوم (يتغيّر غدًا تلقائيًا)</span>
+              </label>
+              <button class="btn btn-primary btn-sm" id="btnHadithDone">أتممت قراءة الحديث</button>
+            </div>
+            <div class="note-block">
+              <label class="note-label" for="hadithNote">فائدة من الحديث (سطر واحد)</label>
+              <textarea id="hadithNote" class="note-input" rows="2" placeholder="ما الذي تريد أن تتذكره من هذا الحديث؟"></textarea>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-eyebrow">المصدر الكامل</p>
+                <h2 class="panel-title">تصفح صحيح البخاري</h2>
+              </div>
+              <a class="btn-link" href="https://sunnah.com/bukhari" target="_blank" rel="noopener">فتح في تبويب</a>
+            </div>
+            <p class="panel-hint">للتصفح الكامل داخل التطبيق (إن سمح المصدر بالعرض). يمكنك أيضًا القراءة من البطاقة أعلاه دون الحاجة للإنترنت بعد أول تحميل.</p>
+            <div class="embed-wrap">
+              <iframe id="bukhariFrame" class="embed-frame" title="صحيح البخاري" loading="lazy" src="about:blank" data-src="https://sunnah.com/bukhari"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- VIEW: BOOKS -->
+      <section class="view" id="view-books">
+        <div class="books-layout">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-eyebrow">مكتبة القراءة</p>
+                <h2 class="panel-title">كتاب اليوم</h2>
+              </div>
+              <div class="hadith-actions">
+                <label class="inline-label">اختر كتابًا
+                  <select id="bookSelect" class="select-input"></select>
+                </label>
+              </div>
+            </div>
+
+            <div class="book-current">
+              <div class="book-current-main">
+                <p class="book-category" id="bookCategory">—</p>
+                <h3 class="book-title" id="bookTitle">—</h3>
+                <p class="book-author" id="bookAuthor">—</p>
+                <p class="book-why" id="bookWhy"></p>
+              </div>
+              <div class="book-progress-card">
+                <p class="meta-label">التقدم</p>
+                <div class="book-progress-nums"><span id="bookPageNow">0</span> / <span id="bookPagesTotal">0</span> <span class="muted">صفحة</span></div>
+                <div class="mini-bar mini-bar-lg"><div class="mini-bar-fill" id="bookProgressBar" style="width:0%"></div></div>
+                <div class="book-page-controls">
+                  <button class="btn btn-ghost btn-sm" id="btnBookPrevPage">-1</button>
+                  <label class="inline-label">صفحة
+                    <input type="number" id="bookPageInput" class="num-input" min="0" value="0">
+                  </label>
+                  <button class="btn btn-ghost btn-sm" id="btnBookNextPage">+1</button>
+                </div>
+                <button class="btn btn-primary btn-sm" id="btnBookMarkRead">قرأت صفحة اليوم</button>
+              </div>
+            </div>
+
+            <div class="book-reader">
+              <div class="embed-toolbar">
+                <span class="embed-url" id="bookUrlLabel">لا يوجد ملف PDF مرفق لهذا الكتاب بعد — يمكنك متابعة التقدم يدويًا أو إضافة ملف PDF.</span>
+                <div class="embed-toolbar-actions">
+                  <label class="btn-link file-pick-label">
+                    افتح PDF من جهازك
+                    <input type="file" id="bookFileInput" accept="application/pdf" hidden>
+                  </label>
+                  <a class="btn-link" id="bookExternalLink" href="#" target="_blank" rel="noopener" style="display:none">فتح في تبويب</a>
+                </div>
+              </div>
+              <div class="embed-wrap embed-wrap-tall">
+                <iframe id="bookFrame" class="embed-frame" title="قارئ الكتاب" loading="lazy" src="about:blank"></iframe>
+                <div class="embed-placeholder" id="bookPlaceholder">
+                  <div class="embed-placeholder-inner">
+                    <p class="embed-placeholder-title">لا يوجد ملف لهذا الكتاب بعد</p>
+                    <p class="embed-placeholder-text">ضع ملف PDF داخل مجلد <code>books/</code> ثم اكتب اسمه في بيانات الكتاب، أو اضغط «افتح PDF من جهازك» للقراءة الآن (لن يُحفظ الملف نفسه، فقط يُحفظ رقم الصفحة).</p>
+                    <p class="embed-placeholder-text muted">الهدف: صفحة واحدة يوميًا تكفي لبناء عادة قراءة حقيقية.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-eyebrow">قائمة مُنسّقة</p>
+                <h2 class="panel-title">كتب مقترحة</h2>
+              </div>
+              <span class="muted" id="booksCountLabel"></span>
+            </div>
+            <div class="books-filters" id="booksFilters">
+              <button class="filter-chip active" data-filter="all">الكل</button>
+              <button class="filter-chip" data-filter="strategy">استراتيجية</button>
+              <button class="filter-chip" data-filter="mind">تنمية وعقل</button>
+              <button class="filter-chip" data-filter="history">تاريخ وجغرافيا</button>
+              <button class="filter-chip" data-filter="literature">أدب وفكر</button>
+              <button class="filter-chip" data-filter="programming">برمجة</button>
+            </div>
+            <ul class="book-list" id="bookList"></ul>
+          </div>
+        </div>
+      </section>
+      <!-- VIEW: WIKIPEDIA -->
+      <section class="view" id="view-wikipedia">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-eyebrow">معلومة يومية</p>
+              <h2 class="panel-title">ويكيبيديا</h2>
+            </div>
+            <div class="hadith-actions">
+              <button class="btn btn-primary btn-sm" id="btnWikiRandomAr">مقالة عشوائية (عربي)</button>
+              <button class="btn btn-soft btn-sm" id="btnWikiRandomEn">Random (English)</button>
+              <button class="btn btn-ghost btn-sm" id="btnWikiOpenExternal">فتح المقالة في تبويب</button>
+            </div>
+          </div>
+          <p class="panel-hint">الهدف: 5 دقائق عربي للفائدة + 5 دقائق إنجليزي بسيط لتحسين اللغة. تُجلب المقالة عبر واجهة ويكيبيديا.</p>
+
+          <div class="wiki-layout">
+            <div class="wiki-article">
+              <div class="wiki-meta">
+                <span class="wiki-lang-badge" id="wikiLangBadge">العربية</span>
+                <span class="muted" id="wikiSourceLabel">—</span>
+              </div>
+              <h3 class="wiki-title" id="wikiTitle">اضغط «مقالة عشوائية» لبدء القراءة</h3>
+              <div class="wiki-extract" id="wikiExtract">
+                <p class="muted">ستظهر هنا خلاصة المقالة داخل التطبيق، مع رابط للمقال الكامل عند الحاجة.</p>
+              </div>
+              <div class="wiki-note-wrap">
+                <label class="note-label" for="wikiNote">ما الذي تعلّمته؟ (٣ كلمات إنجليزية أو فكرة واحدة)</label>
+                <textarea id="wikiNote" class="note-input" rows="2" placeholder="مثال: orbit = مدار ..."></textarea>
+              </div>
+            </div>
+            <div class="wiki-side">
+              <p class="panel-eyebrow">روابط سريعة</p>
+              <ul class="quick-links">
+                <li><button class="quick-link-btn" data-wiki-type="ar-random">مقالة عربية عشوائية</button></li>
+                <li><button class="quick-link-btn" data-wiki-type="ar-featured">صفحة اليوم (عربي)</button></li>
+                <li><button class="quick-link-btn" data-wiki-type="en-random">Random English article</button></li>
+                <li><button class="quick-link-btn" data-wiki-type="simple-random">Simple English (أسهل)</button></li>
+              </ul>
+              <div class="wiki-mini-card">
+                <p class="meta-label">عادة صغيرة</p>
+                <p class="wiki-mini-text">اقرأ الخلاصة، ثم افتح المقال الكامل فقط إذا شدّك. لا تضيع وقتك في التشعّب.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: LANGUAGES -->
+      <section class="view" id="view-languages">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-eyebrow">تعلم يومي</p>
+              <h2 class="panel-title">اللغات</h2>
+            </div>
+            <div class="lang-tabs">
+              <button class="lang-tab active" data-lang="en">الإنجليزية</button>
+              <button class="lang-tab" data-lang="ja">اليابانية</button>
+            </div>
+          </div>
+          <p class="panel-hint" id="langHint">مصدر الإنجليزية: موقعك <span class="muted">x.com.ly</span>. تعلّم بتركيز 10 دقائق ثم أوقف.</p>
+
+          <div class="embed-toolbar">
+            <span class="embed-url" id="langUrlLabel">—</span>
+            <div class="embed-toolbar-actions">
+              <button class="btn-link" id="btnLangHome">الرئيسية</button>
+              <a class="btn-link" id="langExternalLink" href="#" target="_blank" rel="noopener">فتح في تبويب</a>
+            </div>
+          </div>
+          <div class="embed-wrap embed-wrap-tall">
+            <iframe id="langFrame" class="embed-frame" title="تعلم اللغات" loading="lazy" src="about:blank"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: PROGRAMMING -->
+      <section class="view" id="view-programming">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-eyebrow">جلسة بناء</p>
+              <h2 class="panel-title">البرمجة</h2>
+            </div>
+            <div class="hadith-actions">
+              <select id="progResourceSelect" class="select-input">
+                <option value="devdocs">DevDocs (مراجع سريعة)</option>
+                <option value="mdn">MDN (وثائق ويب)</option>
+                <option value="freecodecamp">freeCodeCamp</option>
+                <option value="exercism">Exercism (تمارين)</option>
+                <option value="javascript">JavaScript.info</option>
+              </select>
+              <a class="btn-link" id="progExternalLink" href="https://devdocs.io/" target="_blank" rel="noopener">فتح في تبويب</a>
+            </div>
+          </div>
+          <p class="panel-hint">10 دقائق تعلم + طبّق. الهدف: تقدّم صغير يوميًا. اختر مرجعًا، واقرأ/تدرّب داخل الإطار.</p>
+          <div class="embed-wrap embed-wrap-tall">
+            <iframe id="progFrame" class="embed-frame" title="مصادر البرمجة" loading="lazy" src="about:blank"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: BREAK -->
+      <section class="view" id="view-break">
+        <div class="break-layout">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-eyebrow">دقيقتا راحة</p>
+                <h2 class="panel-title">استراحة كلاسيكية</h2>
+              </div>
+              <div class="hadith-actions">
+                <button class="btn btn-soft btn-sm" id="btnBreakNext">مقطع آخر</button>
+                <a class="btn-link" id="breakExternalLink" href="#" target="_blank" rel="noopener">فتح في تبويب</a>
+              </div>
+            </div>
+            <p class="panel-hint">اختر مقطعًا قصيرًا من أرشيف الإنترنت (كلاسيكيات/قديم/هادئ). عندما ينتهي وقت الراحة سيُنبّهك التطبيق.</p>
+            <div class="break-card">
+              <p class="break-label">المقطع الحالي</p>
+              <h3 class="break-title" id="breakTitle">—</h3>
+              <p class="break-desc" id="breakDesc">—</p>
+            </div>
+            <div class="embed-wrap embed-wrap-video">
+              <iframe id="breakFrame" class="embed-frame" title="استراحة" loading="lazy" src="about:blank" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-eyebrow">قائمة الاستراحة</p>
+                <h2 class="panel-title">مقاطع مقترحة</h2>
+              </div>
+            </div>
+            <ul class="break-list" id="breakList"></ul>
+            <p class="panel-hint" style="margin-top:14px">المصدر: archive.org (مواد قديمة/أرشيفية). إن لم يعمل التضمين داخل الإطار، افتحه في تبويب.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>غرفة اليوم — تطبيق شخصي يعمل محليًا ويحفظ تقدمك على هذا الجهاز.</span>
+        <span class="muted" id="footerSaveState">محفوظ</span>
+      </footer>
+    </main>
+  </div>
+  <!-- END SESSION MODAL -->
+  <div class="modal-overlay" id="endModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="endModalTitle">
+      <div class="modal-icon" id="endModalIcon">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+      </div>
+      <p class="modal-eyebrow" id="endModalEyebrow">انتهت الجلسة</p>
+      <h2 class="modal-title" id="endModalTitle">انتهت جلسة العمل</h2>
+      <p class="modal-body" id="endModalBody">أحسنت. خذ دقيقتين راحة ثم عُد بنشاط.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnModalPrimary">ابدأ الراحة (دقيقتان)</button>
+        <button class="btn btn-ghost" id="btnModalSecondary">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile nav overlay -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+  <script src="data/bukhari_365.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
